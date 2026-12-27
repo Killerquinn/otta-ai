@@ -16,9 +16,10 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from rewriter.views import StyleListView
+from rewriter.views import StyleListView, RewriteCreateView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/styles/', StyleListView.as_view()),
+    path('api/rewrites/', RewriteCreateView.as_view()),
 ]
