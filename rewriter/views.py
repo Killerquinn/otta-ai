@@ -1,8 +1,9 @@
-from django.shortcuts import render
 from rest_framework import generics
 from .models import Style, Rewrite
 from .serializers import StyleSerializer, RewriteSerializer
 from .services import rewrite_text
+from .exceptions import RewriteUnavailable, RewriteError
+
 # Create your views here.
 
 class StyleListView(generics.ListAPIView):
@@ -14,5 +15,10 @@ class RewriteCreateView(generics.CreateAPIView):
 
     def perform_create(self, serializer):
         data = serializer.validated_data
-        result = rewrite_text(data['original_text'], data['style'])
+
+        try:
+            result = rewrite_text(data['original_text'], data['style'])
+        except RewriteError as e:
+            raise RewriteUnavailable() from e
+        
         serializer.save(result_text=result)
